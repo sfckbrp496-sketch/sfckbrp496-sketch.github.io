@@ -19,7 +19,8 @@
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <a href="#top">About</a>
-        <a href="#publications">Publications</a>
+        <a href="publications.html">Publications</a>
+        <a href="cves.html">CVEs</a>
         <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
           <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
           <svg class="theme-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
@@ -33,7 +34,7 @@
       <div class="intro-copy">
         <h1 id="hero-title">Louise Nayeong Koh</h1>
       <div class="profile-photo"><img src="assets/profile3.png" alt="Portrait of Louise Nayeong Koh" width="1122" height="1402" fetchpriority="high"></div>
-        <p>I am an undergraduate student in Artificial Intelligence at <strong class="university-name">Yonsei University</strong>. I research AI safety from both sides of the problem: red-teaming AI systems with a systems-security mindset to understand how attacks actually arise and propagate, and designing ML-level defenses, grounded in safety and alignment, that close those paths while preserving the capabilities that make models useful.</p>
+        <p>I am an undergraduate student in Artificial Intelligence at <a class="university-name" href="https://www.yonsei.ac.kr/sc/index.do" target="_blank" rel="noopener noreferrer"><strong>Yonsei University</strong></a>. I research AI safety from both sides of the problem: red-teaming AI systems with a systems-security mindset to understand how attacks actually arise and propagate, and designing ML-level defenses, grounded in safety and alignment, that close those paths while preserving the capabilities that make models useful.</p>
         <p>Current research interests include:</p>
         <ul class="research-interests">
           <li><strong>Red-Teaming AI Agents &amp; Systems:</strong> Characterizing the conditions under which attacks on AI systems succeed by defining attacker capabilities and testing them through controlled experiments</li>
@@ -63,7 +64,7 @@
       <p class="section-note">* Equal contribution · † Corresponding author</p>
       <h3 class="group-title">Workshop Publications</h3>
       <ol class="publication-list">
-        <li class="publication" id="pub-recurrence"><span class="pub-code">[W1]</span><div><h4>What Makes Recurrence Generalize Across Lengths?</h4><p>Yoonsung Jung*, Sunghun Jung*, <strong class="author-self">Louise Nayeong Koh</strong>*, and Yongjun Choi</p><p class="venue"><strong>NeurIPS 2026</strong> Workshop  <strong>AXIOM: Foundations of Efficient Deep Learning</strong> · Poster</p><a class="pub-link" href="https://openreview.net/forum?id=r9gIjLoGX7" target="_blank" rel="noopener noreferrer">PDF</a></div></li>
+        <li class="publication" id="pub-recurrence"><span class="pub-code">[W1]</span><div><h4>What Makes Recurrence Generalize Across Lengths?</h4><p>Yoonsung Jung*, Sunghun Jung*, <strong class="author-self">Louise Nayeong Koh</strong>*, and Yongjun Choi</p><p class="venue"><strong>NeurIPS 2026</strong> Workshop  <strong>AXIOM: Foundations of Efficient Deep Learning</strong> · Poster</p><a class="pub-link" href="https://arxiv.org/pdf/2611.29171" target="_blank" rel="noopener noreferrer">PDF</a></div></li>
         <li class="publication" id="pub-backdoor"><span class="pub-code">[W2]</span><div><h4>When Feedback Becomes a Backdoor: Tracing Backdoor Skill Formation in Text-Space Optimization</h4><p><strong class="author-self">Louise Nayeong Koh</strong>*†, Yaechan Lee*, Myeongjong Lee*, Doyeon Kim, Juyoung Park, Seunggyu Kim, Inseo Kim, Chaerin Jung, and Hyogon Ryu†</p><p class="venue"><strong>NeurIPS 2026</strong> Workshop  <strong>Trustworthy AI for Good (AI4GOOD) </strong> · Poster</p><a class="pub-link" href="https://arxiv.org/abs/2611.09348" target="_blank" rel="noopener noreferrer">PDF</a></div></li>
       </ol>
       <h3 class="group-title">Conference Publications</h3>
@@ -76,7 +77,7 @@
       <h2 id="experience-title">Work Experiences</h2>
       <div class="timeline">
         <article class="timeline-item"><span class="timeline-date">Jul 2026 – Present</span><div class="experience-detail"><div class="experience-logo"><img src="assets/pipc-logo.png" alt="Personal Information Protection Commission logo" loading="lazy"></div><div><h3>Cybersecurity Monitoring Analyst <span>· D-tective</span></h3><p>Personal Information Protection Commission (PIPC), Republic of Korea</p></div></div></article>
-        <article class="timeline-item"><span class="timeline-date">Jul 2026 – Present</span><div class="experience-detail"><div class="experience-logo"><img src="assets/kisa-logo.png" alt="Korea Internet &amp; Security Agency logo" loading="lazy"></div><div><h3>WhiteHat School, 4th Cohort</h3><p>Korea Internet &amp; Security Agency (KISA), Republic of Korea</p></div></div></article>
+        <article class="timeline-item"><span class="timeline-date">Jul 2026 – Present</span><div class="experience-detail"><div class="experience-logo"><img src="assets/kisa-logo.png" alt="Korea Internet &amp; Security Agency logo" loading="lazy"></div><div><h3>WhiteHat School, 4th Cohort</h3><p>Korea Internet &amp; Security Agency (KISA), Republic of Korea</p><p>PI, team of Security Risk in AI Agent</p></div></div></article>
       </div>
     </section>
 
@@ -87,7 +88,17 @@
 
     <section class="section awards-section" id="background" aria-labelledby="awards-title">
       <h2 id="awards-title">Awards &amp; Training</h2>
-      <div class="awards-grid"><div><h3>Awards</h3><ul><li>2nd Place, WhiteHat School Inter-class CTF <span>2026</span></li><li>First Prize, Virtual Asset Forensic Challenge <span>2024</span></li></ul></div><div><h3>Training</h3><ul><li>Cyber Security Academy <span>2026</span></li></ul><p class="training-orgs">KACS · National Intelligence Service · Institute of International Studies, SNU</p></div></div>
+      <div class="awards-grid"><div><h3>Awards</h3><ul><li>Excellence Award (Minister of Science and ICT, Republic of Korea) <span>2026</span></li><li>2nd Place, WhiteHat School Inter-class CTF <span>2026</span></li><li>First Prize, Virtual Asset Forensic Challenge <span>2024</span></li></ul></div><div><h3>Training</h3><ul><li>Cyber Security Academy <span>2026</span></li></ul><p class="training-orgs">KACS · National Intelligence Service · Institute of International Studies, SNU</p></div></div>
+    </section>
+
+    <section class="section" id="other-interests" aria-labelledby="other-interests-title">
+      <h2 id="other-interests-title">Other Interests</h2>
+      <ul class="compact-list"><li>Binary analysis</li><li>OSINT</li><li>Web3 Blockchain</li></ul>
+    </section>
+
+    <section class="section" id="language" aria-labelledby="language-title">
+      <h2 id="language-title">Language</h2>
+      <ul class="compact-list"><li>Korean, Native</li><li>English</li></ul>
     </section>
   </main>
   <script src="script.js"></script>

@@ -14,7 +14,9 @@ Then open `http://localhost:8765` in a browser.
 
 ## Editing
 
-- `index.html`: content and links
+- `index.html`: homepage content and links, including the publications list
+- `publications.html`: publications-only page
+- `cves.html`: CVEs page; add disclosure entries here when ready
 - `styles.css`: layout, type, and dark/light colors
 - `script.js`: mobile navigation and theme switch
 - `assets/profile3.png`: profile photo
