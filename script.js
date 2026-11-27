@@ -64,7 +64,6 @@ const searchEntries = [
   { title: 'Targeted Masked Fine-Tuning (TMFT)', detail: 'Privacy-preserving language model fine-tuning', href: 'index.html#projects', keywords: 'project tmft lora enron pii privacy' },
   { title: 'Awards & Training', detail: 'Awards, CTF, and security training', href: 'index.html#background', keywords: 'minister science ict prize cybersecurity academy' },
   { title: 'Other Interests', detail: 'Binary analysis · OSINT · Web3 Blockchain', href: 'index.html#other-interests', keywords: 'binary analysis osint blockchain' },
-  { title: 'Language', detail: 'Korean · English', href: 'index.html#language', keywords: 'languages native' },
   { title: 'CVEs', detail: 'Security disclosures', href: 'cves.html', keywords: 'vulnerability disclosure cve security' }
 ];
 
