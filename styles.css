@@ -276,36 +276,20 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
   backdrop-filter: blur(6px) saturate(.7);
 }
 .identity-window {
+  position: relative;
   overflow: hidden;
-  border: 1px solid #244f7a;
-  border-radius: 7px;
-  background: #050b18;
-  box-shadow: 0 32px 90px rgba(0, 0, 0, .72), 0 0 0 1px rgba(58, 143, 255, .1);
-}
-.identity-dialog[open] .identity-window { animation: terminal-enter .25s cubic-bezier(.2, .75, .2, 1) both; }
-.identity-window-bar {
-  min-height: 44px;
-  padding: 0 12px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-bottom: 1px solid #1e3d5f;
-  background: linear-gradient(180deg, #111d2c, #0a1422);
-}
-.window-controls { display: flex; gap: 7px; }
-.window-controls span { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
-.window-controls span:nth-child(2) { background: #febc2e; }
-.window-controls span:nth-child(3) { background: #28c840; }
-.identity-window-bar code {
-  flex: 1;
-  color: #89a7c2;
-  font: 500 12px/1 'IBM Plex Mono', monospace;
-  text-align: center;
-  letter-spacing: .02em;
+  border: 0;
+  border-radius: 18px;
+  background: #07101f;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .42);
 }
 .identity-close {
   width: 30px;
   height: 30px;
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 16px;
   padding: 0;
   color: #a9bfd3;
   background: transparent;
@@ -316,7 +300,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 }
 .identity-close:hover { color: #fff; background: #1a334e; }
 .identity-screen {
-  padding: 24px;
+  padding: 52px 28px 28px;
   overflow: auto;
   background: #07101f;
   font: 400 15px/1.72 'IBM Plex Mono', monospace;
@@ -326,12 +310,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .terminal-session p { margin: 0; font: inherit; }
 .terminal-session .terminal-command-gap { margin-top: 1.7em; }
 .terminal-prompt { color: #58aaff; }
-.terminal-command { color: #f1f8ff; }
-.terminal-identity { color: #8fc9ff; font-weight: 500; }
-.terminal-label { color: #89a7c2; }
-.terminal-entry { color: #b8d9f5; }
+.terminal-output { color: #b8d9f5; }
 .terminal-cursor { display: inline-block; width: .58em; height: 1.05em; vertical-align: -.16em; background: #c9d7e5; animation: cursor-blink 1s steps(1) infinite; }
-@keyframes terminal-enter { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
 @keyframes cursor-blink { 0%, 48% { opacity: 1; } 49%, 100% { opacity: 0; } }
 .profile-name { margin: 22px 0 8px; font-size: 21px; line-height: 1.35; letter-spacing: -.025em; }
 .profile-name span { white-space: nowrap; }
@@ -516,7 +496,7 @@ strong { color: inherit; }
   .intro { padding: 38px 0 44px; }
   .profile-sidebar { max-width: 300px; margin: 0 auto; text-align: center; }
   .profile-visual { width: min(250px, 100%); margin: 0 auto; }
-  .identity-screen { padding: 18px; }
+  .identity-screen { padding: 52px 18px 20px; }
   .profile-icon-links { justify-content: center; }
   .intro-copy { margin-top: 38px; }
   .interest-block { margin-top: 30px; }
