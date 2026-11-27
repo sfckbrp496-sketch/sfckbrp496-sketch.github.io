@@ -74,47 +74,63 @@ if (searchButton) {
   dialog.className = 'search-dialog';
   dialog.setAttribute('aria-label', 'Search this site');
   dialog.innerHTML = `
-    <div class="search-console">
-      <header class="identity-window-bar search-window-bar">
-        <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
-        <code>search://site-index</code>
-        <button class="search-close identity-close" type="button" aria-label="Close search">×</button>
+    <div class="search-panel">
+      <header class="search-panel-head">
+        <h2>Search</h2>
+        <button class="search-close" type="button" aria-label="Close search">×</button>
       </header>
-      <div class="search-screen">
-        <label class="search-input-wrap">
-          <span class="search-prompt" aria-hidden="true">root@site:~$</span>
-          <span class="sr-only">Search query</span>
-          <input class="site-search-input" type="search" placeholder="search pages, papers, sections..." autocomplete="off">
-        </label>
-        <p class="search-status" aria-live="polite">Type to search the site.</p>
-        <ul class="search-results"></ul>
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input class="site-search-input" type="search" aria-label="Search query" placeholder="Search pages, papers, and sections" autocomplete="off">
+        <button class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
+      <p class="search-status" aria-live="polite" hidden></p>
+      <ul class="search-results"></ul>
     </div>`;
   document.body.appendChild(dialog);
 
   const input = dialog.querySelector('.site-search-input');
   const results = dialog.querySelector('.search-results');
   const status = dialog.querySelector('.search-status');
+  const clearButton = dialog.querySelector('.search-clear');
+
+  function escapeHtml(value) {
+    return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[char]);
+  }
+
+  function highlight(value, terms) {
+    let output = escapeHtml(value);
+    terms.forEach((term) => {
+      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      output = output.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
+    });
+    return output;
+  }
 
   function renderResults(query = '') {
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const matches = terms.length
-      ? searchEntries.filter((entry) => {
-          const haystack = `${entry.title} ${entry.detail} ${entry.keywords}`.toLowerCase();
-          return terms.every((term) => haystack.includes(term));
-        })
-      : searchEntries.slice(0, 6);
+    clearButton.hidden = !query;
+    if (!terms.length) {
+      status.hidden = true;
+      status.textContent = '';
+      results.innerHTML = '';
+      return;
+    }
+    const matches = searchEntries.filter((entry) => {
+      const haystack = `${entry.title} ${entry.detail} ${entry.keywords}`.toLowerCase();
+      return terms.every((term) => haystack.includes(term));
+    });
 
-    status.textContent = terms.length
-      ? `${matches.length} result${matches.length === 1 ? '' : 's'}`
-      : 'Quick links';
+    status.hidden = false;
+    status.textContent = `${matches.length} result${matches.length === 1 ? '' : 's'} found`;
     results.innerHTML = matches.length
-      ? matches.map((entry) => `<li><a class="search-result" href="${entry.href}"><strong>${entry.title}</strong><span>${entry.detail}</span></a></li>`).join('')
+      ? matches.map((entry) => `<li><a class="search-result" href="${entry.href}"><strong>${highlight(entry.title, terms)}</strong><span>${highlight(entry.detail, terms)}</span></a></li>`).join('')
       : '<li><span class="search-result"><strong>No matches</strong><span>Try a paper title, topic, or section name.</span></span></li>';
   }
 
   function openSearch() {
-    renderResults();
+    input.value = '';
+    renderResults('');
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
     requestAnimationFrame(() => input.focus());
@@ -128,6 +144,11 @@ if (searchButton) {
   searchButton.addEventListener('click', openSearch);
   dialog.querySelector('.search-close').addEventListener('click', closeSearch);
   input.addEventListener('input', () => renderResults(input.value));
+  clearButton.addEventListener('click', () => {
+    input.value = '';
+    renderResults('');
+    input.focus();
+  });
   results.addEventListener('click', (event) => {
     if (event.target.closest('a')) closeSearch();
   });
