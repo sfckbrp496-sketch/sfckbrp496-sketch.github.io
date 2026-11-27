@@ -38,18 +38,19 @@ if (themeToggle) {
 }
 
 const profileVisual = document.querySelector('.profile-visual');
-if (profileVisual) {
+const identityDialog = document.querySelector('#identity-dialog');
+const identityClose = document.querySelector('.identity-close');
+
+if (profileVisual && identityDialog) {
   profileVisual.addEventListener('click', () => {
-    const flipped = profileVisual.classList.toggle('is-flipped');
-    profileVisual.setAttribute('aria-pressed', String(flipped));
-    profileVisual.setAttribute('aria-label', flipped ? 'Hide hacker profile' : 'Reveal hacker profile');
+    if (typeof identityDialog.showModal === 'function') identityDialog.showModal();
+    else identityDialog.setAttribute('open', '');
   });
-  profileVisual.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      profileVisual.click();
-    }
+  identityClose?.addEventListener('click', () => identityDialog.close());
+  identityDialog.addEventListener('click', (event) => {
+    if (event.target === identityDialog) identityDialog.close();
   });
+  identityDialog.addEventListener('close', () => profileVisual.focus());
 }
 
 const searchEntries = [
@@ -73,17 +74,22 @@ if (searchButton) {
   dialog.className = 'search-dialog';
   dialog.setAttribute('aria-label', 'Search this site');
   dialog.innerHTML = `
-    <div class="search-dialog-inner">
-      <div class="search-dialog-head">
+    <div class="search-console">
+      <header class="identity-window-bar search-window-bar">
+        <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+        <code>search://site-index</code>
+        <button class="search-close identity-close" type="button" aria-label="Close search">×</button>
+      </header>
+      <div class="search-screen">
+        <div class="search-session"><span class="status-light" aria-hidden="true"></span><span>INDEX ONLINE</span><code>CTRL/⌘ + K</code></div>
         <label class="search-input-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <span class="search-prompt" aria-hidden="true">root@site:~$</span>
           <span class="sr-only">Search query</span>
-          <input class="site-search-input" type="search" placeholder="Search pages, papers, and sections" autocomplete="off">
+          <input class="site-search-input" type="search" placeholder="search pages, papers, sections..." autocomplete="off">
         </label>
-        <button class="search-close" type="button" aria-label="Close search">×</button>
+        <p class="search-status" aria-live="polite">Type to search the site.</p>
+        <ul class="search-results"></ul>
       </div>
-      <p class="search-status" aria-live="polite">Type to search the site.</p>
-      <ul class="search-results"></ul>
     </div>`;
   document.body.appendChild(dialog);
 

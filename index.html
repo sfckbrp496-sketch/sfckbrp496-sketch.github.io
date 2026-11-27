@@ -9,7 +9,7 @@
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('lnk-theme') === 'light' ? 'light' : 'dark'; } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261128-3">
+  <link rel="stylesheet" href="styles.css?v=20261128-5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,27 +39,13 @@
   <main id="main" class="page-shell">
     <section class="intro profile-layout" id="top" aria-labelledby="profile-name">
       <aside class="profile-sidebar" aria-label="Profile">
-        <div class="profile-visual" tabindex="0" role="button" aria-label="Reveal hacker profile" aria-pressed="false">
-          <div class="profile-visual-inner">
-            <div class="profile-face profile-front">
-              <img src="assets/profile3.png" alt="Portrait of Louise Nayeong Koh" width="1122" height="1402" fetchpriority="high">
-            </div>
-            <div class="profile-face profile-back" aria-label="Hacker profile">
-              <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span><code>profile.sh</code></div>
-              <div class="terminal-body">
-                <section><h2><span aria-hidden="true">$ </span>WHOAMI</h2><p><strong>zeronamoni</strong>, known as <strong>fuzzrael</strong></p><p>I love finding and exploiting bugs in systems, and also exploring applied cryptography and TEEs.</p></section>
-                <section><h2><span aria-hidden="true">$ </span>CONTACT</h2><p>Discord: @zeroniverse<br>X, LinkedIn</p></section>
-                <section><h2><span aria-hidden="true">$ </span>BLOG</h2><p>Research Archive<br>Playground</p></section>
-              </div>
-            </div>
-          </div>
-        </div>
+        <button class="profile-visual" type="button" aria-label="Open security profile" aria-haspopup="dialog" aria-controls="identity-dialog"><img src="assets/profile3.png" alt="Portrait of Louise Nayeong Koh" width="1122" height="1402" fetchpriority="high"></button>
         <h1 class="profile-name" id="profile-name">Louise Nayeong Koh <span lang="ko">(고나영)</span></h1>
         <p class="profile-affiliation">School of Computing</p>
         <p class="profile-university"><a href="https://www.yonsei.ac.kr/sc/index.do" target="_blank" rel="noopener noreferrer">Yonsei University</a></p>
         <div class="profile-icon-links" aria-label="Profile links">
-          <a href="mailto:louisenyk@yonsei.ac.kr" aria-label="Email louisenyk at yonsei dot ac dot kr" title="Email"><svg class="solid-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5Zm2.2 2L12 12.6 19.8 7H4.2ZM20 17V9.5l-8 5.7-8-5.7V17h16Z"/></svg></a>
-          <a href="https://scholar.google.com/citations?user=shJCSJAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><svg class="solid-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 8.4 12 13.8l8-4.1V16h2V8.4L12 3Zm-6.8 9.2V16c2.9 2.5 10.7 2.5 13.6 0v-3.8L12 15.7l-6.8-3.5Z"/></svg></a>
+          <a href="mailto:louisenyk@yonsei.ac.kr" aria-label="Email louisenyk at yonsei dot ac dot kr" title="Email"><svg class="mail-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4" width="21" height="16" rx="4"/><path d="m4.5 7.5 7.5 5.7 7.5-5.7"/></svg></a>
+          <a href="https://scholar.google.com/citations?user=shJCSJAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><img class="scholar-icon" src="assets/google-scholar.svg" alt=""></a>
           <a href="https://github.com/gogooma125732?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="solid-icon github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.53-.49-.33-.83-.8-1.05-.8-1.05-.65-.45.05-.44.05-.44.72.05 1.1.74 1.1.74.64 1.1 1.67.78 2.08.6.07-.46.25-.78.46-.96-1.6-.18-3.28-.8-3.28-3.56 0-.79.28-1.43.74-1.93-.07-.18-.32-.91.07-1.9 0 0 .6-.19 1.97.74A6.9 6.9 0 0 1 8 4.58a6.9 6.9 0 0 1 1.79.24c1.37-.93 1.97-.74 1.97-.74.39.99.14 1.72.07 1.9.46.5.74 1.14.74 1.93 0 2.77-1.69 3.38-3.3 3.56.26.22.49.66.49 1.33 0 .96-.01 1.73-.01 1.97 0 .21.14.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
           <a href="assets/CV.pdf" target="_blank" rel="noopener" aria-label="Curriculum vitae PDF" title="CV"><span class="cv-icon" aria-hidden="true">CV</span></a>
         </div>
@@ -77,6 +63,37 @@
       </div>
     </section>
 
+    <dialog class="identity-dialog" id="identity-dialog" aria-labelledby="identity-title">
+      <div class="identity-window">
+        <header class="identity-window-bar">
+          <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+          <code>identity://zeronamoni</code>
+          <button class="identity-close" type="button" aria-label="Close security profile">×</button>
+        </header>
+        <div class="identity-screen">
+          <div class="identity-status"><span class="status-light" aria-hidden="true"></span><span>SESSION ESTABLISHED</span><code>AUTH: LOCAL</code></div>
+          <section class="identity-block identity-primary">
+            <p class="terminal-command" aria-hidden="true"><span>root@profile</span>:~$ whoami</p>
+            <h2 id="identity-title">zeronamoni <span>// known as fuzzrael</span></h2>
+            <p>I love finding and exploiting bugs in systems, and also exploring applied cryptography and TEEs.</p>
+          </section>
+          <div class="identity-grid">
+            <section class="identity-block">
+              <p class="terminal-command" aria-hidden="true"><span>root@profile</span>:~$ contact --list</p>
+              <h3>CONTACT</h3>
+              <p>Discord: @zeroniverse<br>X, LinkedIn</p>
+            </section>
+            <section class="identity-block">
+              <p class="terminal-command" aria-hidden="true"><span>root@profile</span>:~$ ls ./blog</p>
+              <h3>BLOG</h3>
+              <p>Research Archive<br>Playground</p>
+            </section>
+          </div>
+          <footer class="identity-footer"><span>EOF</span><span class="terminal-cursor" aria-hidden="true"></span></footer>
+        </div>
+      </div>
+    </dialog>
+
     <section class="section" id="updates" aria-labelledby="updates-title">
       <h2 id="updates-title">News</h2>
       <ul class="news-list">
@@ -91,7 +108,7 @@
       <div class="section-content">
         <h3 class="group-title">Workshop Publications</h3>
         <ol class="publication-list">
-          <li class="publication" id="pub-recurrence"><span class="pub-code">[W1]</span><div><h4>What Makes Recurrence Generalize Across Lengths?</h4><p>Yoonsung Jung*, Sunghun Jung*, <strong class="author-self">Louise Nayeong Koh</strong>*, and Yongjun Choi</p><p class="venue"><strong>NeurIPS 2026</strong> Workshop  <strong>AXIOM: Foundations of Efficient Deep Learning</strong> · Poster</p><a class="pub-link" href="https://arxiv.org/pdf/2611.29171" target="_blank" rel="noopener noreferrer">PDF</a></div></li>
+          <li class="publication" id="pub-recurrence"><span class="pub-code">[W1]</span><div><h4>What Makes Recurrence Generalize Across Lengths?</h4><p>Yoonsung Jung*, Sunghun Jung*, <strong class="author-self">Louise Nayeong Koh</strong>*, and Yongjun Choi</p><p class="venue"><strong>NeurIPS 2026</strong> Workshop  <strong>AXIOM: Foundations of Efficient Deep Learning</strong> · Poster</p><a class="pub-link" href="https://arxiv.org/abs/2611.29171" target="_blank" rel="noopener noreferrer">PDF</a></div></li>
           <li class="publication" id="pub-backdoor"><span class="pub-code">[W2]</span><div><h4>When Feedback Becomes a Backdoor: Tracing Backdoor Skill Formation in Text-Space Optimization</h4><p><strong class="author-self">Louise Nayeong Koh</strong>*†, Yaechan Lee*, Myeongjong Lee*, Doyeon Kim, Juyoung Park, Seunggyu Kim, Inseo Kim, Chaerin Jung, and Hyogon Ryu†</p><p class="venue"><strong>NeurIPS 2026</strong> Workshop  <strong>Trustworthy AI for Good (AI4GOOD) </strong> · Poster</p><a class="pub-link" href="https://arxiv.org/abs/2611.09348" target="_blank" rel="noopener noreferrer">PDF</a></div></li>
         </ol>
         <h3 class="group-title">Conference Publications</h3>
@@ -125,6 +142,6 @@
     </section>
 
   </main>
-  <script src="script.js?v=20261128-3"></script>
+  <script src="script.js?v=20261128-5"></script>
 </body>
 </html>
