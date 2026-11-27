@@ -36,3 +36,104 @@ if (themeToggle) {
     syncThemeButton();
   });
 }
+
+const profileVisual = document.querySelector('.profile-visual');
+if (profileVisual) {
+  profileVisual.addEventListener('click', () => {
+    const flipped = profileVisual.classList.toggle('is-flipped');
+    profileVisual.setAttribute('aria-pressed', String(flipped));
+    profileVisual.setAttribute('aria-label', flipped ? 'Hide hacker profile' : 'Reveal hacker profile');
+  });
+  profileVisual.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      profileVisual.click();
+    }
+  });
+}
+
+const searchEntries = [
+  { title: 'About', detail: 'Profile and research interests', href: 'index.html#top', keywords: 'louise nayeong koh yonsei artificial intelligence safety security privacy' },
+  { title: 'Interests', detail: 'AI Agent & System Security · AI Safety & Alignment · Privacy-Preserving Machine Learning', href: 'index.html#top', keywords: 'research interests machine learning agents alignment' },
+  { title: 'News', detail: 'Recent publications and updates', href: 'index.html#updates', keywords: 'updates neurips cisc ctf' },
+  { title: 'What Makes Recurrence Generalize Across Lengths?', detail: 'NeurIPS 2026 · AXIOM Workshop', href: 'index.html#pub-recurrence', keywords: 'publication paper recurrence lengths axiom w1' },
+  { title: 'When Feedback Becomes a Backdoor', detail: 'NeurIPS 2026 · AI4GOOD Workshop', href: 'index.html#pub-backdoor', keywords: 'publication paper backdoor feedback text space optimization w2' },
+  { title: 'Analysis of Suspected Illegal Personal Information Trading Posts', detail: 'CISC-W’26', href: 'index.html#pub-trading', keywords: 'publication privacy public web c1' },
+  { title: 'Publications', detail: 'Complete publication list', href: 'publications.html', keywords: 'papers workshop conference' },
+  { title: 'Experiences', detail: 'PIPC · WhiteHat School · KISA', href: 'index.html#experience', keywords: 'work cybersecurity monitoring analyst whitehat school' },
+  { title: 'Targeted Masked Fine-Tuning (TMFT)', detail: 'Privacy-preserving language model fine-tuning', href: 'index.html#projects', keywords: 'project tmft lora enron pii privacy' },
+  { title: 'Awards & Training', detail: 'Awards, CTF, and security training', href: 'index.html#background', keywords: 'minister science ict prize cybersecurity academy' },
+  { title: 'Other Interests', detail: 'Binary analysis · OSINT · Web3 Blockchain', href: 'index.html#other-interests', keywords: 'binary analysis osint blockchain' },
+  { title: 'Language', detail: 'Korean · English', href: 'index.html#language', keywords: 'languages native' },
+  { title: 'CVEs', detail: 'Security disclosures', href: 'cves.html', keywords: 'vulnerability disclosure cve security' }
+];
+
+const searchButton = document.querySelector('.search-toggle');
+if (searchButton) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'search-dialog';
+  dialog.setAttribute('aria-label', 'Search this site');
+  dialog.innerHTML = `
+    <div class="search-dialog-inner">
+      <div class="search-dialog-head">
+        <label class="search-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <span class="sr-only">Search query</span>
+          <input class="site-search-input" type="search" placeholder="Search pages, papers, and sections" autocomplete="off">
+        </label>
+        <button class="search-close" type="button" aria-label="Close search">×</button>
+      </div>
+      <p class="search-status" aria-live="polite">Type to search the site.</p>
+      <ul class="search-results"></ul>
+    </div>`;
+  document.body.appendChild(dialog);
+
+  const input = dialog.querySelector('.site-search-input');
+  const results = dialog.querySelector('.search-results');
+  const status = dialog.querySelector('.search-status');
+
+  function renderResults(query = '') {
+    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const matches = terms.length
+      ? searchEntries.filter((entry) => {
+          const haystack = `${entry.title} ${entry.detail} ${entry.keywords}`.toLowerCase();
+          return terms.every((term) => haystack.includes(term));
+        })
+      : searchEntries.slice(0, 6);
+
+    status.textContent = terms.length
+      ? `${matches.length} result${matches.length === 1 ? '' : 's'}`
+      : 'Quick links';
+    results.innerHTML = matches.length
+      ? matches.map((entry) => `<li><a class="search-result" href="${entry.href}"><strong>${entry.title}</strong><span>${entry.detail}</span></a></li>`).join('')
+      : '<li><span class="search-result"><strong>No matches</strong><span>Try a paper title, topic, or section name.</span></span></li>';
+  }
+
+  function openSearch() {
+    renderResults();
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    requestAnimationFrame(() => input.focus());
+  }
+
+  function closeSearch() {
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  }
+
+  searchButton.addEventListener('click', openSearch);
+  dialog.querySelector('.search-close').addEventListener('click', closeSearch);
+  input.addEventListener('input', () => renderResults(input.value));
+  results.addEventListener('click', (event) => {
+    if (event.target.closest('a')) closeSearch();
+  });
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) closeSearch();
+  });
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+}
