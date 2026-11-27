@@ -81,7 +81,6 @@ if (searchButton) {
         <button class="search-close identity-close" type="button" aria-label="Close search">×</button>
       </header>
       <div class="search-screen">
-        <div class="search-session"><span class="status-light" aria-hidden="true"></span><span>INDEX ONLINE</span><code>CTRL/⌘ + K</code></div>
         <label class="search-input-wrap">
           <span class="search-prompt" aria-hidden="true">root@site:~$</span>
           <span class="sr-only">Search query</span>
