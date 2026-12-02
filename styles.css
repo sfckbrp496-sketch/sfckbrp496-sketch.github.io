@@ -211,6 +211,65 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .search-result span { display: block; margin-top: 3px; color: #83a0ba; font-size: 14px; line-height: 1.55; }
 .search-result mark { padding: 0 .08em; border-radius: 2px; background: #e8f4ff; color: #07101f; }
 
+/* Paper details opened from search results */
+.paper-dialog {
+  width: min(860px, calc(100vw - 32px));
+  max-height: min(820px, calc(100vh - 32px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: #e8f4ff;
+  background: transparent;
+  border: 0;
+}
+.paper-dialog::backdrop { background: rgba(1, 5, 15, .8); backdrop-filter: blur(6px) saturate(.72); }
+.paper-panel {
+  position: relative;
+  max-height: min(820px, calc(100vh - 32px));
+  padding: 38px;
+  overflow: auto;
+  border: 1px solid #244f7a;
+  border-radius: 18px;
+  background: #07101f;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, .62);
+}
+.paper-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #18324d;
+  color: #c9d7e5;
+  cursor: pointer;
+  font: 500 26px/1 system-ui, sans-serif;
+}
+.paper-close:hover { background: #244f7a; color: #fff; }
+.paper-title {
+  max-width: calc(100% - 50px);
+  margin: 0 0 28px;
+  color: #f1f8ff;
+  font-size: clamp(25px, 4vw, 34px);
+  line-height: 1.28;
+  letter-spacing: -.025em;
+}
+.paper-meta { display: grid; gap: 0; margin: 0; }
+.paper-meta > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 18px;
+  padding: 12px 0;
+  border-top: 1px solid #173351;
+}
+.paper-meta dt { color: #89a7c2; font-size: 14px; font-weight: 600; }
+.paper-meta dd { margin: 0; color: #dce9f5; font-size: 16px; line-height: 1.6; }
+.paper-abstract { margin-top: 30px; }
+.paper-abstract h3 { margin: 0 0 10px; color: #89a7c2; font-size: 16px; font-weight: 600; }
+.paper-abstract p { margin: 0; color: #c9d7e5; font-size: 16px; line-height: 1.78; }
+
 /* Page and profile */
 .page-shell { max-width: 1120px; margin: auto; padding: 0 24px 90px; }
 .intro {
@@ -318,7 +377,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .profile-affiliation, .profile-university { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.58; }
 .profile-university a { font-weight: 500; }
 .profile-icon-links { display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 18px; }
-.profile-icon-links a { display: grid; place-items: center; width: 31px; height: 31px; color: var(--accent); }
+.profile-icon-links a, .profile-icon-links button { display: grid; place-items: center; width: 31px; height: 31px; color: var(--accent); }
+.profile-icon-links button { padding: 0; border: 0; background: transparent; cursor: pointer; }
 .profile-icon-links svg {
   width: 28px;
   height: 28px;
@@ -332,6 +392,29 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 }
 .profile-icon-links .github-icon { width: 27px; height: 27px; }
 .cv-icon { font-size: 23px; font-weight: 700; letter-spacing: -.08em; line-height: 1; }
+.cv-status-wrap { position: relative; display: grid; place-items: center; }
+.cv-status-message {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 9px);
+  left: 50%;
+  min-width: max-content;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition: opacity .15s ease, transform .15s ease;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.cv-status-message.is-visible { opacity: 1; transform: translate(-50%, 0); }
 .intro-copy { padding-top: 2px; }
 .intro-lead { margin: 0; font-size: 18px; line-height: 1.78; }
 .university-name { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
@@ -528,6 +611,11 @@ strong { color: inherit; }
   .search-status { margin-top: 20px; }
   .search-result { padding: 14px 6px; }
   .search-result strong { font-size: 17px; }
+  .paper-panel { padding: 56px 20px 24px; border-radius: 14px; }
+  .paper-close { top: 14px; right: 14px; }
+  .paper-title { max-width: 100%; margin-bottom: 22px; font-size: 25px; }
+  .paper-meta > div { grid-template-columns: 1fr; gap: 3px; padding: 10px 0; }
+  .paper-abstract { margin-top: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

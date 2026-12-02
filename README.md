@@ -21,6 +21,6 @@ Then open `http://localhost:8765` in a browser.
 - `script.js`: mobile navigation and theme switch
 - `assets/profile3.png`: profile photo
 - `assets/pipc-logo.png`, `assets/kisa-logo.png`: work experience logos
-- `assets/CV.pdf`: downloadable CV
+- The CV button currently displays `Coming soon.`; add the PDF link back when it is ready for release.
 
 The theme switch remembers the visitor's choice in their browser. The header stays at the top while scrolling. GitHub Pages serves the files directly; no build step is required.
