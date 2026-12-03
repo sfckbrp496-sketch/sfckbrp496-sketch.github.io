@@ -495,16 +495,10 @@ strong { color: inherit; }
 }
 .experience-logo img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
 .kaist-ai-logo {
-  position: relative;
-  align-content: center;
-  justify-items: start;
-  padding: 9px;
-  overflow: hidden;
-  background: #0750a4;
-  color: #fff;
+  flex-basis: 138px;
+  width: 138px;
+  padding: 10px;
 }
-.kaist-wordmark { font-size: 17px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
-.kaist-ai-mark { position: absolute; right: 8px; bottom: 7px; font-size: 16px; font-weight: 700; line-height: 1; }
 .project p { margin-top: 5px; }
 .project-tools { color: var(--muted); font-size: 16px; }
 .awards-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
@@ -597,6 +591,7 @@ strong { color: inherit; }
   .publication { grid-template-columns: 45px minmax(0, 1fr); gap: 7px; }
   .experience-detail { align-items: flex-start; }
   .experience-logo { flex-basis: 62px; width: 62px; height: 62px; }
+  .kaist-ai-logo { flex-basis: 112px; width: 112px; }
 }
 
 @media (max-width: 620px) {
