@@ -16,10 +16,12 @@ Then open `http://localhost:8765` in a browser.
 
 - `index.html`: homepage content and links, including the publications list
 - `publications.html`: publications-only page
+- `papers/`: individual publication pages with venue, date, authors, and abstract
 - `cves.html`: CVEs page; add disclosure entries here when ready
 - `styles.css`: layout, type, and dark/light colors
 - `script.js`: mobile navigation and theme switch
 - `assets/profile3.png`: profile photo
+- `assets/google-scholar.png`: Google Scholar icon
 - `assets/pipc-logo.png`, `assets/kisa-logo.png`: work experience logos
 - The CV button currently displays `Coming soon.`; add the PDF link back when it is ready for release.
 

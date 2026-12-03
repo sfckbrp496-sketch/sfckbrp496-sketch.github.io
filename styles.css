@@ -211,64 +211,32 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .search-result span { display: block; margin-top: 3px; color: #83a0ba; font-size: 14px; line-height: 1.55; }
 .search-result mark { padding: 0 .08em; border-radius: 2px; background: #e8f4ff; color: #07101f; }
 
-/* Paper details opened from search results */
-.paper-dialog {
-  width: min(860px, calc(100vw - 32px));
-  max-height: min(820px, calc(100vh - 32px));
-  margin: auto;
-  padding: 0;
-  overflow: hidden;
-  color: #e8f4ff;
-  background: transparent;
-  border: 0;
+/* Individual paper pages */
+.paper-page { max-width: 920px; padding-top: 64px; }
+.paper-detail { padding-bottom: 80px; }
+.paper-return { display: inline-block; margin-bottom: 30px; font-size: 14px; font-weight: 600; }
+.paper-kind { margin: 0 0 10px; color: var(--muted); font-size: 15px; font-weight: 600; }
+.paper-detail-title {
+  margin: 0 0 34px;
+  color: var(--text);
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -.04em;
 }
-.paper-dialog::backdrop { background: rgba(1, 5, 15, .8); backdrop-filter: blur(6px) saturate(.72); }
-.paper-panel {
-  position: relative;
-  max-height: min(820px, calc(100vh - 32px));
-  padding: 38px;
-  overflow: auto;
-  border: 1px solid #244f7a;
-  border-radius: 18px;
-  background: #07101f;
-  box-shadow: 0 32px 90px rgba(0, 0, 0, .62);
-}
-.paper-close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #18324d;
-  color: #c9d7e5;
-  cursor: pointer;
-  font: 500 26px/1 system-ui, sans-serif;
-}
-.paper-close:hover { background: #244f7a; color: #fff; }
-.paper-title {
-  max-width: calc(100% - 50px);
-  margin: 0 0 28px;
-  color: #f1f8ff;
-  font-size: clamp(25px, 4vw, 34px);
-  line-height: 1.28;
-  letter-spacing: -.025em;
-}
-.paper-meta { display: grid; gap: 0; margin: 0; }
-.paper-meta > div {
+.paper-detail-meta { display: grid; gap: 0; margin: 0; }
+.paper-detail-meta > div {
   display: grid;
   grid-template-columns: 92px minmax(0, 1fr);
   gap: 18px;
-  padding: 12px 0;
-  border-top: 1px solid #173351;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
 }
-.paper-meta dt { color: #89a7c2; font-size: 14px; font-weight: 600; }
-.paper-meta dd { margin: 0; color: #dce9f5; font-size: 16px; line-height: 1.6; }
-.paper-abstract { margin-top: 30px; }
-.paper-abstract h3 { margin: 0 0 10px; color: #89a7c2; font-size: 16px; font-weight: 600; }
-.paper-abstract p { margin: 0; color: #c9d7e5; font-size: 16px; line-height: 1.78; }
+.paper-detail-meta dt { color: var(--muted); font-size: 14px; font-weight: 600; }
+.paper-detail-meta dd { margin: 0; color: var(--text); font-size: 17px; line-height: 1.65; }
+.paper-detail-abstract { margin-top: 42px; }
+.paper-detail-abstract h2 { margin: 0 0 14px; font-size: 25px; font-weight: 600; }
+.paper-detail-abstract p { margin: 0; color: var(--subtle); font-size: 17px; line-height: 1.82; }
+.paper-detail-actions { display: flex; gap: 8px; margin-top: 28px; }
 
 /* Page and profile */
 .page-shell { max-width: 1120px; margin: auto; padding: 0 24px 90px; }
@@ -385,7 +353,13 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 }
 .profile-icon-links .mail-icon rect { fill: currentColor; }
 .profile-icon-links .mail-icon path { fill: none; stroke: var(--bg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.profile-icon-links .scholar-icon { display: block; width: 28px; height: 28px; }
+.profile-icon-links .scholar-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: invert(12%) sepia(100%) saturate(7492%) hue-rotate(247deg) brightness(82%) contrast(144%);
+}
 .profile-icon-links .solid-icon {
   fill: currentColor;
   stroke: none;
@@ -611,11 +585,10 @@ strong { color: inherit; }
   .search-status { margin-top: 20px; }
   .search-result { padding: 14px 6px; }
   .search-result strong { font-size: 17px; }
-  .paper-panel { padding: 56px 20px 24px; border-radius: 14px; }
-  .paper-close { top: 14px; right: 14px; }
-  .paper-title { max-width: 100%; margin-bottom: 22px; font-size: 25px; }
-  .paper-meta > div { grid-template-columns: 1fr; gap: 3px; padding: 10px 0; }
-  .paper-abstract { margin-top: 24px; }
+  .paper-page { padding-top: 38px; }
+  .paper-detail-title { margin-bottom: 26px; font-size: 32px; }
+  .paper-detail-meta > div { grid-template-columns: 1fr; gap: 3px; padding: 11px 0; }
+  .paper-detail-abstract { margin-top: 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
