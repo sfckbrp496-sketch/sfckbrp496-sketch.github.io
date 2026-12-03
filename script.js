@@ -79,7 +79,7 @@ const searchEntries = [
   { title: 'When Feedback Becomes a Backdoor', detail: 'NeurIPS 2026 · AI4GOOD Workshop', href: '/papers/backdoor.html', keywords: 'publication paper backdoor feedback text space skill optimization w2' },
   { title: 'Analysis of Posting Patterns of Suspected Illicit Personal Information Trading Posts on the Public Web', detail: 'CISC-W’26', href: '/papers/trading-posts.html', keywords: 'publication privacy public web c1' },
   { title: 'Publications', detail: 'Complete publication list', href: '/publications.html', keywords: 'papers workshop conference' },
-  { title: 'Experiences', detail: 'PIPC · WhiteHat School · KISA', href: '/index.html#experience', keywords: 'work cybersecurity monitoring analyst whitehat school' },
+  { title: 'Experiences', detail: 'KAIST AI · PIPC · WhiteHat School · KISA', href: '/index.html#experience', keywords: 'work research intern kaist ai cybersecurity monitoring analyst whitehat school' },
   { title: 'Targeted Masked Fine-Tuning (TMFT)', detail: 'Privacy-preserving language model fine-tuning', href: '/index.html#projects', keywords: 'project tmft lora enron pii privacy' },
   { title: 'Awards & Training', detail: 'Awards, CTF, and security training', href: '/index.html#background', keywords: 'minister science ict prize cybersecurity academy' },
   { title: 'Other Interests', detail: 'Binary analysis · OSINT · Web3 Blockchain', href: '/index.html#other-interests', keywords: 'binary analysis osint blockchain' },
