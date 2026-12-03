@@ -442,8 +442,18 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .pub-code { padding-top: 2px; color: var(--text); }
 .publication-list .publication:last-child { margin-bottom: 0; }
 .publication h4 { margin: 0 0 3px; font-size: 18px; line-height: 1.5; font-weight: 700; }
-.publication-title-link { color: var(--text); text-decoration: none; }
-.publication-title-link:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.publication h4 .publication-title-link,
+.publication h4 .publication-title-link:visited {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+}
+.publication h4 .publication-title-link:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .publication p { margin: 0 0 3px; }
 .publication .venue { color: var(--text); font-style: italic; }
 .author-self { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
