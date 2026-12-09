@@ -45,7 +45,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 16px/1.7 'Inter', Arial, sans-serif;
+  font: 400 18px/1.7 'Inter', Arial, sans-serif;
   letter-spacing: -.006em;
 }
 a { color: var(--accent); text-decoration: none; }
@@ -100,7 +100,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .site-nav { gap: 24px; }
 .site-nav a {
   color: var(--text);
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 500;
   text-decoration: none;
 }
@@ -235,7 +235,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .paper-detail-meta dd { margin: 0; color: var(--text); font-size: 17px; line-height: 1.65; }
 .paper-detail-abstract { margin-top: 42px; }
 .paper-detail-abstract h2 { margin: 0 0 14px; font-size: 25px; font-weight: 600; }
-.paper-detail-abstract p { margin: 0; color: var(--subtle); font-size: 17px; line-height: 1.82; }
+.paper-detail-abstract p { margin: 0; color: var(--subtle); font-size: 18px; line-height: 1.82; }
 .paper-detail-actions { display: flex; gap: 8px; margin-top: 28px; }
 
 /* Page and profile */
@@ -393,6 +393,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .cv-status-message.is-visible { opacity: 1; transform: translate(-50%, 0); }
 .intro-copy { padding-top: 32px; }
 .intro-lead { margin: 0; font-size: 18px; line-height: 1.78; }
+.intro-lead + .intro-lead { margin-top: 18px; }
 .university-name { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .university-name:hover { color: var(--text); }
 .interest-block { margin-top: 42px; }
@@ -418,7 +419,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .section > h2,
 .section-heading > h2 {
   margin: 0;
-  font-size: 31px;
+  font-size: 25px;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -.035em;
@@ -430,7 +431,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .news-highlight { color: var(--accent); font-weight: 700; }
 .section-note { margin: 2px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .section-heading .section-note { margin: 8px 0 0; }
-.group-title { margin: 0 0 13px; font-size: 21px; line-height: 1.35; font-weight: 600; }
+.group-title { margin: 0 0 13px; font-size: 18px; line-height: 1.35; font-weight: 600; }
 .publication-list + .group-title { margin-top: 18px; }
 .publication-list { list-style: none; margin: 0; padding: 0; }
 .publication {
@@ -504,7 +505,7 @@ strong { color: inherit; }
 .project p { margin-top: 5px; }
 .project-tools { color: var(--muted); font-size: 16px; }
 .awards-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-.awards-grid h3 { margin: 0 0 6px; font-size: 19px; }
+.awards-grid h3 { margin: 0 0 6px; font-size: 18px; }
 .awards-grid ul, .compact-list { margin: 0; padding-left: 20px; }
 .awards-grid li, .compact-list li { margin-bottom: 7px; }
 .awards-grid li span { color: var(--muted); white-space: nowrap; }
@@ -516,7 +517,7 @@ strong { color: inherit; }
 .subpage .section { padding-top: 0; padding-bottom: 26px; border-top: 0; }
 .subpage .section .section-heading > h1 {
   margin: 0;
-  font-size: 36px;
+  font-size: 25px;
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -.04em;
@@ -535,8 +536,8 @@ strong { color: inherit; }
   .header-main { gap: 20px; }
   .site-nav { gap: 17px; }
   .profile-name { font-size: 19px; }
-  .intro-lead { font-size: 17px; }
-  .section > h2, .section-heading > h2 { font-size: 28px; }
+  .intro-lead { font-size: 18px; }
+  .section > h2, .section-heading > h2 { font-size: 25px; }
   .awards-grid { gap: 24px; }
 }
 
@@ -580,9 +581,9 @@ strong { color: inherit; }
   .section { padding: 24px 0; }
   .section > * { grid-column: 1 !important; }
   .section > h2, .section > .section-heading { grid-row: auto; margin-bottom: 22px; }
-  .section > h2, .section-heading > h2 { font-size: 28px; }
+  .section > h2, .section-heading > h2 { font-size: 25px; }
   .subpage { padding-top: 38px; }
-  .subpage .section .section-heading > h1 { font-size: 33px; }
+  .subpage .section .section-heading > h1 { font-size: 25px; }
   .news-list li { grid-template-columns: 1fr; gap: 0; margin-bottom: 17px; }
   .timeline-item { gap: 12px; }
 }
