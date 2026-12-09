@@ -12,8 +12,8 @@
   --terminal: #080b0b;
   --terminal-text: #d8ffe5;
   --terminal-accent: #54ff8a;
-  --side-column: 250px;
-  --column-gap: 58px;
+  --side-column: 220px;
+  --column-gap: 44px;
   color-scheme: dark;
 }
 
@@ -76,10 +76,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
   backdrop-filter: blur(12px);
 }
 .header-inner {
-  max-width: 1120px;
+  max-width: 980px;
   min-height: 58px;
   margin: auto;
-  padding: 0 24px;
+  padding: 0 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -239,7 +239,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .paper-detail-actions { display: flex; gap: 8px; margin-top: 28px; }
 
 /* Page and profile */
-.page-shell { max-width: 1120px; margin: auto; padding: 0 24px 90px; }
+.page-shell { max-width: 980px; margin: auto; padding: 0 40px 90px; }
 .intro {
   padding: 66px 0 58px;
   scroll-margin-top: 78px;
@@ -501,6 +501,7 @@ strong { color: inherit; }
 .awards-grid ul, .compact-list { margin: 0; padding-left: 20px; }
 .awards-grid li, .compact-list li { margin-bottom: 7px; }
 .awards-grid li span { color: var(--muted); white-space: nowrap; }
+.award-org { white-space: normal !important; }
 .training-orgs-inline { color: var(--muted); white-space: normal !important; }
 
 /* Dedicated pages */
