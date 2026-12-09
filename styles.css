@@ -394,8 +394,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .intro-copy { padding-top: 32px; }
 .intro-lead { margin: 0; font-size: 14px; line-height: 1.78; }
 .intro-lead + .intro-lead { margin-top: 18px; }
-.university-name { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.university-name:hover { color: var(--text); }
+.intro-name { font-size: 16px; font-weight: 700; }
+.university-name { color: var(--text); text-decoration: none; }
+.university-name:hover { color: var(--text); text-decoration: none; }
 .interest-block { margin-top: 28px; }
 .interest-block h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.3; }
 .interest-block > p { margin: 0 0 8px; }
@@ -434,6 +435,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .news-list p { margin: 0; font-size: 14px; font-weight: 300; line-height: 1.7; }
 .section-note { margin: 2px 0 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .section-heading .section-note { margin: 8px 0 0; }
+.section-note span { display: block; }
 .group-title { margin: 0 0 13px; font-size: 18px; line-height: 1.35; font-weight: 600; }
 .publication-list + .group-title { margin-top: 18px; }
 .publication-list { list-style: none; margin: 0; padding: 0; }
