@@ -343,7 +343,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .terminal-cursor { display: inline-block; width: .58em; height: 1.05em; vertical-align: -.16em; background: #c9d7e5; animation: cursor-blink 1s steps(1) infinite; }
 @keyframes cursor-blink { 0%, 48% { opacity: 1; } 49%, 100% { opacity: 0; } }
 .profile-name { margin: 16px 0 3px; font-size: 21px; line-height: 1.28; letter-spacing: -.025em; }
-.profile-name span { white-space: nowrap; }
 .profile-affiliation, .profile-university { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.42; }
 .profile-university a { font-weight: 400; }
 .profile-icon-links { display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 10px; }
