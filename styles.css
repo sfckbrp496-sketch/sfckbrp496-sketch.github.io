@@ -391,7 +391,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
   white-space: nowrap;
 }
 .cv-status-message.is-visible { opacity: 1; transform: translate(-50%, 0); }
-.intro-copy { padding-top: 2px; }
+.intro-copy { padding-top: 32px; }
 .intro-lead { margin: 0; font-size: 18px; line-height: 1.78; }
 .university-name { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .university-name:hover { color: var(--text); }
@@ -575,7 +575,7 @@ strong { color: inherit; }
   .profile-visual { width: min(250px, 100%); margin: 0 auto; }
   .identity-screen { padding: 52px 18px 20px; }
   .profile-icon-links { justify-content: center; }
-  .intro-copy { margin-top: 38px; }
+  .intro-copy { margin-top: 38px; padding-top: 0; }
   .interest-block { margin-top: 30px; }
   .section { padding: 24px 0; }
   .section > * { grid-column: 1 !important; }
