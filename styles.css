@@ -13,7 +13,7 @@
   --terminal-text: #d8ffe5;
   --terminal-accent: #54ff8a;
   --side-column: 220px;
-  --column-gap: 44px;
+  --column-gap: 28px;
   color-scheme: dark;
 }
 
@@ -529,7 +529,7 @@ strong { color: inherit; }
 ::selection { color: #fff; background: var(--accent); }
 
 @media (max-width: 820px) {
-  :root { --side-column: 205px; --column-gap: 38px; }
+  :root { --side-column: 205px; --column-gap: 28px; }
   .header-main { gap: 20px; }
   .site-nav { gap: 17px; }
   .profile-name { font-size: 19px; }
