@@ -1,14 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg: #1c1c1d;
-  --header: rgba(28, 28, 29, .94);
-  --text: #e8e8e8;
-  --subtle: #c7c7c9;
-  --muted: #9b9ba0;
-  --accent: #0000ff;
-  --line: #3a3a3e;
-  --panel: #242426;
+  --bg: #111112;
+  --header: rgba(17, 17, 18, .96);
+  --text: #eeeeef;
+  --subtle: #c9c9cc;
+  --muted: #99999f;
+  --accent: #7896d2;
+  --line: #303034;
+  --panel: #19191b;
   --terminal: #080b0b;
   --terminal-text: #d8ffe5;
   --terminal-accent: #54ff8a;
@@ -23,6 +23,7 @@
   --text: #202124;
   --subtle: #3f4245;
   --muted: #6d7175;
+  --accent: #4567b2;
   --line: #dedee2;
   --panel: #f5f5f7;
   color-scheme: light;
@@ -43,6 +44,7 @@ html { scroll-behavior: smooth; }
 }
 body {
   margin: 0;
+  padding-bottom: calc(38px + env(safe-area-inset-bottom));
   background: var(--bg);
   color: var(--text);
   font: 300 14px/1.7 'Inter', Arial, sans-serif;
@@ -359,7 +361,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
   width: 28px;
   height: 28px;
   object-fit: contain;
-  filter: invert(12%) sepia(100%) saturate(7492%) hue-rotate(247deg) brightness(82%) contrast(144%);
+  filter: invert(63%) sepia(25%) saturate(1165%) hue-rotate(183deg) brightness(89%) contrast(87%);
+}
+:root[data-theme="light"] .profile-icon-links .scholar-icon {
+  filter: invert(42%) sepia(29%) saturate(1325%) hue-rotate(181deg) brightness(84%) contrast(91%);
 }
 .profile-icon-links .solid-icon {
   fill: currentColor;
@@ -514,6 +519,25 @@ strong { color: inherit; }
 .awards-grid li span { color: var(--muted); white-space: nowrap; }
 .award-org { white-space: normal !important; }
 .training-orgs-inline { color: var(--muted); white-space: normal !important; }
+
+/* Fixed copyright footer */
+.site-footer {
+  position: fixed;
+  z-index: 25;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 38px;
+  padding: 7px 18px calc(7px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--header);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  backdrop-filter: blur(12px);
+}
+.site-footer p { margin: 0; font-size: 12px; line-height: 1.4; }
 
 /* Dedicated pages */
 .subpage { min-height: 70vh; padding-top: 54px; }
