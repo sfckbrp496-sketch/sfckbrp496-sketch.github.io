@@ -2,6 +2,21 @@ const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#site-nav');
 const themeToggle = document.querySelector('.theme-toggle');
 
+const selectionAllowed = (target) => target instanceof Element
+  && Boolean(target.closest('input, textarea, [contenteditable="true"], .allow-select'));
+
+document.querySelectorAll('img').forEach((image) => image.setAttribute('draggable', 'false'));
+
+document.addEventListener('selectstart', (event) => {
+  if (!selectionAllowed(event.target)) event.preventDefault();
+});
+
+document.addEventListener('dragstart', (event) => {
+  if (!(event.target instanceof Element && event.target.closest('.allow-drag'))) {
+    event.preventDefault();
+  }
+});
+
 if (toggle && nav) {
   toggle.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') !== 'true';
